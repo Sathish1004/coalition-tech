@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare Dashboard | Jessica Taylor</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="top-nav">
+        <div class="logo">
+            <img src="assets/images/medical_logo.svg" alt="HealthCare Logo">
+            <span style="font-weight:800; font-size:24px; color:var(--primary-text); margin-left:10px;">TechCare</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-item"><img src="assets/images/home_icon.svg" alt="" class="nav-icon"> Overview</a></li>
+                <li><a href="#" class="nav-item active"><img src="assets/images/patients_icon.svg" alt="" class="nav-icon"> Patients</a></li>
+                <li><a href="#" class="nav-item"><img src="assets/images/schedule_icon.svg" alt="" class="nav-icon"> Schedule</a></li>
+                <li><a href="#" class="nav-item"><img src="assets/images/message_icon.svg" alt="" class="nav-icon"> Message</a></li>
+                <li><a href="#" class="nav-item"><img src="assets/images/transactions_icon.svg" alt="" class="nav-icon"> Transactions</a></li>
+            </ul>
+        </nav>
+        <div class="user-profile-header">
+            <img src="assets/images/doctor_image.png" alt="Dr. Simmons" class="header-avatar">
+            <div class="header-user-info">
+                <span class="header-user-name">Dr. Jose Simmons</span>
+                <span class="header-user-role">General Practitioner</span>
+            </div>
+            <div class="header-actions">
+                <img src="assets/images/settings_icon.svg" alt="Settings" class="action-icon">
+                <img src="assets/images/more_icon.svg" alt="More" class="action-icon">
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- Left Sidebar: Patient List -->
+        <aside class="sidebar-left">
+            <div class="sidebar-header">
+                <h2>Patients</h2>
+                <button class="search-btn"><img src="assets/images/search_icon.svg" alt="Search"></button>
+            </div>
+            <ul class="patient-list" id="patient-list">
+                <!-- Dynamic content will be loaded here -->
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <section class="main-content">
+            <div class="diagnosis-history card">
+                <h3>Diagnosis History</h3>
+                <div class="chart-container">
+                    <div class="chart-box">
+                        <div class="chart-header">
+                            <h4>Blood Pressure</h4>
+                            <select class="time-range">
+                                <option>Last 6 months</option>
+                            </select>
+                        </div>
+                        <canvas id="bloodPressureChart"></canvas>
+                    </div>
+                    <div class="chart-stats">
+                        <div class="stat-item systolic">
+                            <span class="dot"></span>
+                            <span class="stat-label">Systolic</span>
+                            <span class="stat-value" id="systolic-value">--</span>
+                            <span class="stat-trend" id="systolic-trend">--</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item diastolic">
+                            <span class="dot"></span>
+                            <span class="stat-label">Diastolic</span>
+                            <span class="stat-value" id="diastolic-value">--</span>
+                            <span class="stat-trend" id="diastolic-trend">--</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="vitals-cards">
+                    <div class="vital-card respiratory">
+                        <img src="assets/images/respiratory_rate.svg" alt="Respiratory Rate">
+                        <span class="vital-title">Respiratory Rate</span>
+                        <span class="vital-value" id="respiratory-value">-- bpm</span>
+                        <span class="vital-status" id="respiratory-status">--</span>
+                    </div>
+                    <div class="vital-card temperature">
+                        <img src="assets/images/temperature.svg" alt="Temperature">
+                        <span class="vital-title">Temperature</span>
+                        <span class="vital-value" id="temperature-value">--°F</span>
+                        <span class="vital-status" id="temperature-status">--</span>
+                    </div>
+                    <div class="vital-card heart-rate">
+                        <img src="assets/images/heart_rate.svg" alt="Heart Rate">
+                        <span class="vital-title">Heart Rate</span>
+                        <span class="vital-value" id="heart-rate-value">-- bpm</span>
+                        <span class="vital-status" id="heart-rate-status">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diagnostic-list card">
+                <h3>Diagnostic List</h3>
+                <div class="table-container">
+                    <table id="diagnostic-table">
+                        <thead>
+                            <tr>
+                                <th>Problem/Diagnosis</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dynamic content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Sidebar: Profile & Labs -->
+        <aside class="sidebar-right">
+            <div class="profile-card card">
+                <img src="" alt="Jessica Taylor" class="profile-large-avatar" id="profile-img">
+                <h2 id="profile-name">--</h2>
+                <ul class="profile-details">
+                    <li>
+                        <img src="assets/images/BirthIcon.svg" alt="Birth">
+                        <div>
+                            <span class="detail-label">Date Of Birth</span>
+                            <span class="detail-value" id="profile-dob">--</span>
+                        </div>
+                    </li>
+                    <li>
+                        <img src="assets/images/FemaleIcon.svg" alt="Gender">
+                        <div>
+                            <span class="detail-label">Gender</span>
+                            <span class="detail-value" id="profile-gender">--</span>
+                        </div>
+                    </li>
+                    <li>
+                        <img src="assets/images/PhoneIcon.svg" alt="Phone">
+                        <div>
+                            <span class="detail-label">Contact Info.</span>
+                            <span class="detail-value" id="profile-phone">--</span>
+                        </div>
+                    </li>
+                    <li>
+                        <img src="assets/images/PhoneIcon.svg" alt="Emergency">
+                        <div>
+                            <span class="detail-label">Emergency Contacts</span>
+                            <span class="detail-value" id="profile-emergency">--</span>
+                        </div>
+                    </li>
+                    <li>
+                        <img src="assets/images/InsuranceIcon.svg" alt="Insurance">
+                        <div>
+                            <span class="detail-label">Insurance Provider</span>
+                            <span class="detail-value" id="profile-insurance">--</span>
+                        </div>
+                    </li>
+                </ul>
+                <button class="show-info-btn">Show All Information</button>
+            </div>
+
+            <div class="lab-results card">
+                <h3>Lab Results</h3>
+                <ul class="lab-list" id="lab-list">
+                    <!-- Dynamic content -->
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+    <!-- App Script -->
+    <script src="js/app.js"></script>
+</body>
+</html>
